@@ -1,0 +1,125 @@
+---
+title: "Analysis on OSMI Mental Health Tech Survey"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+Author: Kyle Suico
+---
+This is a summary notebook of the [OSMI Mental Health Tech Survey](https://osmhhelp.org/research.html) from 2020-2023. When you execute code within the notebook, the results appear beneath the code. 
+
+From the research questions from OSMI a total of 481 tech survey respondents were analyzed.
+My main focus was if I could understand what are the challenges and pains of the respondents during this time period.
+Where I ended was trying to find the top factors which influences what would lead one to seek treatment to a physician,
+since the number of N of those who did not and had taken the survey was too low.
+
+This notebook is organized into three sections:
+
+1. Loading (and cleaning) the data and overview of variables and their types
+2. Exploratory data analysis to search for questions on whta are the main contributors to those seeking treatment from professionals
+3. Analysis - both bivariate and multivariate analysis
+  In-scope: Wilcox-Rank Sums Test, Chi-Square, General Linearized Model and assumptions checking
+  Out-of-scope: Power Tests
+
+```{r setup, include=FALSE}
+library(knitr)
+opts_chunk$set(fig.path = "figures/")
+options(knitr.table.format = "html")
+```
+
+## Loading and cleaning the data
+Here is an overview of the loaded and cleaned data:
+```{r, message = FALSE}
+source("load.R", local=knitr::knit_global())
+```
+## Checking (Exploratory Data Analysis) {.tabset}
+
+Below are a few selected plots of interest. Click on 2.1-2.6 for the different break downs by variable.
+
+```{r, results = 'hide', fig.show='hide', message=FALSE}
+source("checking.R", local=knitr::knit_global())
+```
+
+### Distribution of Genders from Tech Mental Health Survey
+```{r, echo = FALSE}
+p1 <- plot_bar(combined_data, "gender", "EDA:Gender breakdown barchart")
+print(p1)
+```
+
+### Distribution of tech workers who receive Mental Health Benefits from their Employer
+```{r, echo = FALSE}
+p2 <- plot_bar(combined_data, "mh.benefits", "EDA:Mental Health Benefits barchart")
+print(p2)
+```
+
+### Distribution of age of the tech survey respondents
+```{r, echo = FALSE}
+p3 <- ggplot(combined_data, aes(x = age)) +
+  geom_histogram(binwidth = 9, fill = "steelblue", color = "white") +
+  labs(title = "Age Distribution", x = "Age", y = "Count") +
+  theme_minimal()
+print(p3)
+```
+
+### Distribution of tech workers who have a family history of Mental Health Disorders (MHD)
+```{r, echo = FALSE}
+plot_bar(combined_data, "fam.hist", "EDA:Family history of MHD barchart")
+```
+
+### Distribution of tech workers who currently have a mental health disorder
+```{r, echo = FALSE}
+plot_bar(combined_data, "current.mhd", "Do you currently have a mental health disorder")
+```
+
+### Distribution of tech workers who have sought treatment from a professional
+```{r, echo = FALSE}
+plot_bar(combined_data, "sought.treatm", "Have you ever sought treament for a MHD Distribution")
+```
+
+## Analysis
+
+```{r, results="hide", message=FALSE, fig.show='hide'}
+source("analysis.R", local=knitr::knit_global())
+```
+
+Upon analysis it is apparent there several fields did not have a 100% completion rate, meaning it was possible for the individual to leave no response or not report a value. These samples were filtered out for reporting no response and as to not dilute the power of the study.
+It should be noted when running the study with all variables and the statistically significant predictor variables remained the same.
+
+### Chi-square - Bivariate
+
+Here we will examine if there is a relationship between the tech work having a history of mental health disorders in their family and seeking treatment.
+
+Assumption 1 cell frequencies > 5 - pass
+
+Assumption 2 independence of observation - each row is a unique survey participant - pass
+
+Assumption 3 sufficient sample size n > 20 - pass
+
+Chi-square results:
+
+```{r}
+print(chisq_result)
+table1
+```
+
+### GLM - Multivariate
+
+Building off of the chi-square analysis, I am interested in what impact, if any, does age, gender, and mental health beneifts (offered by the employer) has on whether the individual seeks treatment or not.
+
+I used seeks treatment again as the outcome variable and used a logistic regression model. See results below:
+
+Assumptions passed: Binary outcome, Independent observations, adequate events per predictor variable, no extreme outliers, multicollinearity
+For the most detailed assumptions tested see analysis.R (ln 115-141)
+```{r}
+print(summary(model))
+
+print(odds.ratio)
+```
+
+Turns out the most signficant variables were:
+Family history- whether there was family history of mental illness in the tech worker was the most salient result. This showed odds ratio of about 10 when compared to the reference group (No family history).
+and
+Mental Health Benefits - whether the employers program offered them or the individual was aware made it more likely they would seek treatment.
+
+One confounding result is that males were less likely to seek treatment though today it is very clear there is a loneliness epidemic in men, so I feel as though this may be underreported.

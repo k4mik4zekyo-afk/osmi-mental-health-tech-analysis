@@ -1,0 +1,53 @@
+---
+title: "Mental Health Analysis"
+output: html_notebook
+author: "Kyle Suico"
+---
+
+This is the planning document for the mental health analysis.
+
+# Loading
+
+# Cleaning
+
+Before we get to tackling the data, we must clean inconsistent labels and map
+columns that are in previous surveys but not in the latest version.
+
+# Analysis
+
+In this section I will summarize the results from specific hypothesis I have and
+I will demonstrate the use of chi-sq test and ANOVA.
+
+## Bivariate Analysis (Chi-sq test)
+
+## Mutli-variate Analysis
+
+<!-- Research Question 4: Who is at risk of NOT seeking help? -->
+<!-- Predictors: -->
+
+<!-- Gender -->
+<!-- Age -->
+<!-- Current mental health disorder (yes/no) -->
+<!-- Family history -->
+<!-- Comfort discussing with supervisor (categorical) -->
+<!-- Observed unsupportive responses in workplace -->
+
+<!-- Outcome: Ever sought professional treatment (yes/no) OR currently has disorder but hasn't sought treatment (yes/no) -->
+<!-- Why it's good: Identifies high-risk groups—actionable for HR/policy. -->
+
+
+###### Hello World Example-
+This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code. 
+
+Try executing this chunk by clicking the *Run* button within the chunk or by placing your cursor inside it and pressing *Cmd+Shift+Enter*. 
+
+```{r}
+plot(cars)
+```
+
+Add a new chunk by clicking the *Insert Chunk* button on the toolbar or by pressing *Cmd+Option+I*.
+
+When you save the notebook, an HTML file containing the code and output will be saved alongside it (click the *Preview* button or press *Cmd+Shift+K* to preview the HTML file). 
+
+The preview shows you a rendered HTML copy of the contents of the editor. Consequently, unlike *Knit*, *Preview* does not run any R code chunks. Instead, the output of the chunk when it was last run in the editor is displayed.
+
